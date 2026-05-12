@@ -3,6 +3,12 @@ import { resolveMessages, type MessageId } from "./messages";
 let dict = resolveMessages("en");
 const listeners = new Set<() => void>();
 
+/** Test helper: clears subscribers and resets dictionary to English. */
+export function resetLocaleRuntimeForTests(): void {
+  listeners.clear();
+  dict = resolveMessages("en");
+}
+
 /** Replace `{name}`-style placeholders in a string. */
 function interpolate(template: string, vars?: Record<string, string | number>): string {
   if (!vars) return template;

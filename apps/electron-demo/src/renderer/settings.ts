@@ -5,7 +5,12 @@ import type { MessageId } from "./i18n/messages";
 export interface EditorSettings {
   /** "light" | "dark" */
   colorScheme: "light" | "dark";
-  /** `"system"` follows OS/browser; otherwise a BCP 47 tag (e.g. `en`, `zh-CN`). */
+  /**
+   * Locale for the Electron demo renderer: drives (1) translated UI chrome via
+   * `setUiLocale` / `t()`, and (2) the document root language via
+   * `document.documentElement.lang` (`effectiveUiLanguage`). Stored values are
+   * `system`, `en`, or `zh-CN`; older saves may contain other tags and still load.
+   */
   language: string;
   fontSize: number;
   fontFamily: string;
@@ -61,18 +66,12 @@ export function settingsToTheme(settings: EditorSettings): NexusTheme {
   };
 }
 
-const UI_LANGUAGE_VALUES = ["system", "en", "zh-CN", "zh-TW", "ja", "ko", "fr", "de", "es"] as const;
+const UI_LANGUAGE_VALUES = ["system", "en", "zh-CN"] as const;
 
 const LANG_VALUE_TO_MSG: Record<string, MessageId> = {
   system: "lang_system",
   en: "lang_en",
   "zh-CN": "lang_zh_cn",
-  "zh-TW": "lang_zh_tw",
-  ja: "lang_ja",
-  ko: "lang_ko",
-  fr: "lang_fr",
-  de: "lang_de",
-  es: "lang_es",
 };
 
 function uiLanguageOptions(): { value: string; label: string }[] {
